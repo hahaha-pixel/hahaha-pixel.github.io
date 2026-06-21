@@ -3,8 +3,44 @@
 <head>
 <title>My GitHub Game</title>
 </head>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+}
+  canvas {
+  display: block;
+  margin: 0 auto
+  background: #111;
+}
+</style>
+</head>
 <body>
-<h1>It works!</h1>
-<p>If you see this, your game site is live soon.</p>
+<canvas id="game" width="500" height="500"></canvas>
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+let player = {
+  x: 250,
+  y: 250,
+  size: 20,
+  Speed: 5
+};
+let keys = {};
+document.addEventListener("keydown", (e) => keys[e.key] = true);
+document.addEventListener("keyup", (e) => keys[e.key] = false);
+function update() {
+  if (keys["ArrowUp"]) player.y -= player.speed;
+  if (keys[ArrowDown"]) player.y += player.speed;
+  if (keys["ArrowLeft"]) player.x -= player.speed;
+  if (keys["ArrowRight"]) player.x += player.speed;
+}
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
 </body>
 </html>
